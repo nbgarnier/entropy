@@ -517,7 +517,7 @@ int set_sampling_parameters(int npts, int p, int stride, samp_param *sp, char *f
         sp->N_real_max  = sp->N_real;
         npts_left       = npts - (p-1)*stride;      // 2023-11-29, for the lines below
         npts_left      -= sp->N_real;               // 2026-11-19, because npts_left is reduced if N_real increases
-        sp->N_eff_max   = (npts_left-npts_left%(sp->Theiler))/(sp->Theiler);  
+        sp->N_eff_max   = (npts_left-npts_left%(sp->Theiler))/(sp->Theiler) + 1;        // 2026-12-12: +1 suggested by Claude Opus 5.5  
         if (sp->N_eff<1) sp->N_eff = sp->N_eff_max; // N_eff automatic
     }
     else
