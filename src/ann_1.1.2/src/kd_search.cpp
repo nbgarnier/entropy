@@ -24,6 +24,8 @@
 //		Changed names LO, HI to ANN_LO, ANN_HI
 //  Modifications 01/12/21 - Nicolas B. Garnier
 //      made procedures thread-safe by isolating global variables per thread
+//  Modifications 31/12/26 - Nicolas B. Garnier
+//      one more variable (ANNkdPts) made thread-safe (for relative entropy)
 //----------------------------------------------------------------------
 
 #include "kd_search.h"					// kd-search declarations
@@ -91,7 +93,7 @@ __thread int	    ANNkdDim;	    // dimension of space (untouched, so thread-safe)
 __thread ANNpoint   ANNkdQ;	   	    // query point // 2021-12-01: adapted for pthread (made thread-safe)
 									// needs to be allocated: this is done by init_ANN in ANN_wrapper.cpp
 double			ANNkdMaxErr;		// max tolerable squared error (untouched, so thread-safe)
-ANNpointArray	ANNkdPts;			// the points (untouched, so thread-safe)
+__thread ANNpointArray	ANNkdPts;	// the points (untouched, so thread-safe)
 __thread ANNmin_k   *ANNkdPointMK;	// set of k closest points // 2021-12-01: adapted for pthread (made thread-safe)
 									// needs to be allocated: this is done by init_ANN 
 									// (now defined for real in ANN_wrapper.cpp)

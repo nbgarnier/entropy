@@ -38,13 +38,14 @@
 //		among the various search procedures.
 //
 // 2021-12-07, NBG: adaptations to make the use of the global variable thread-safe
+// 2026-12-31, NBG: one extra variable adapted (for relative entropy)
 //----------------------------------------------------------------------
 
-extern __thread int		ANNkdDim;		// dimension of space (static copy) // 2021-12-07: adapted for pthread
-extern __thread ANNpoint ANNkdQ;		// query point (static copy)        // 2021-12-01: adapted for pthread
-extern double			ANNkdMaxErr;	// max tolerable squared error (thread-safe)
-extern ANNpointArray	ANNkdPts;		// the points (static copy)    (thread-safe)
-extern __thread ANNmin_k *ANNkdPointMK;	// set of k closest points          // 2021-12-01: adapted for pthread
-extern int				ANNptsVisited;	// number of points visited         // 2021-12-07: should be adapted for pthread, but unused for now!
+extern __thread int		    ANNkdDim;		// dimension of space (static copy) // 2021-12-07: adapted for pthread
+extern __thread ANNpoint    ANNkdQ;		    // query point (static copy)        // 2021-12-01: adapted for pthread
+extern double			    ANNkdMaxErr;	// max tolerable squared error (thread-safe)
+extern __thread ANNpointArray   ANNkdPts;	// the points (static copy)         // 2026-12-31: adapted for pthread (for relative_entropy)
+extern __thread ANNmin_k    *ANNkdPointMK;	// set of k closest points          // 2021-12-01: adapted for pthread
+extern int				    ANNptsVisited;	// number of points visited         // 2021-12-07: should be adapted for pthread, but unused for now!
 
 #endif

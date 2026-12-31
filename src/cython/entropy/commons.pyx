@@ -323,7 +323,7 @@ def multithreading(do_what="info", int nb_cores=0):
      elif (do_what=="single"):                  # single threading
         commons.set_multithreading_state(0)     # no multithreading
         commons.set_cores_number(1)
-     elif ( isinstance(do_what, (int, PNP.int)) and (do_what>0) ):      # imposed nb of threads
+     elif ( isinstance(do_what, (int, PNP.integer)) and (do_what>0) ):      # imposed nb of threads
 # see https://stackoverflow.com/questions/21851985/difference-between-np-int-np-int-int-and-np-int-t-in-cython
         commons.set_multithreading_state(1) 
         commons.set_cores_number(do_what)
