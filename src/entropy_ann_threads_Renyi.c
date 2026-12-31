@@ -6,7 +6,8 @@
  *
  *  2014-10-05 : new function "compute_Renyi_nd_ann"
  *  2021-12-15 : new function using pthreads
- *
+ *  2026-12-31 : bug correction (order q was int, now double)
+ * 
  */
 
 #include <math.h>                   // for log
@@ -17,13 +18,15 @@
 #include "ANN_wrapper.h"            // for ANN library (in C++)
 #include "library_commons.h"        // contains the definition of nb_errors, and stds
 
+#include "entropy_ann_threads_Renyi.h"
+
 // thread arguments and ouputs types:
 struct thread_args
     {   int core;       // keep track of the current thread number/id
         int i_start;    // begining of subset of points to work on
         int i_end;      // end      of subset of points
         int n;          // dimensionality of data
-        int q;          // order of Renyi entropy
+        double q;       // order of Renyi entropy
         int k;          // nb of neighbors to search for
     };
 
@@ -49,10 +52,10 @@ void *threaded_Renyi_entropy_func(void *ptr)
         i_start  = args->i_start,
         i_end    = args->i_end,
         n        = args->n,
-        q        = args->q,
         k        = args->k,
         n_eff    = i_end-i_start, // how many points in this thread
         l_errors = 0;
+    double q     = args->q;
         
     for (i=i_start; i<i_end; i++)
     {   eps = ANN_find_distance_in(i, n, k, core);  // 2021-12-01 pthread

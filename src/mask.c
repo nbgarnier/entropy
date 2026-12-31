@@ -354,23 +354,26 @@ int set_sampling_parameters_mask(char *mask, int npts, int p, int stride, int la
         }
         else                                        // there are enough points: we may increase the Theiler scale
         {
-            ratio = sp->N_eff_max/sp->N_eff; 
+            ratio = (double)sp->N_eff_max/sp->N_eff; 
             if (ratio>1.3) 
-            {   sampling_ratio = (int)ceil(ratio);
+            {   int Theiler_old     = sp->Theiler, 
+                    N_eff_old       = sp->N_eff, 
+                    N_eff_max_old   = sp->N_eff_max;    // 2026-12-31, backup old values
+                
+                sampling_ratio = (int)ceil(ratio);
                 sp->Theiler = (int)(sp->Theiler*sampling_ratio/1.3);
                 if (lib_verbosity>2)    
                     printf("[set_sampling_parameters_mask] tau Theiler increase: (ratio %1.3f) now %d\n", ratio, sp->Theiler);
                 
-                sp->type=0;
+                sp->type=0;         // re-run with fixed Theiler (this updates sp->N_eff_max, and returns N_real_max):
                 sp->N_eff_max = set_sampling_parameters_mask(mask, npts, p, stride, lag, sp, func_name); // re-run with fixed Theiler
                 sp->type=4;
-                if (sp->N_eff_max<sp->N_eff)        // the increase was not successful => we "undo" it
-                {   sp->Theiler = (int)(sp->Theiler/sampling_ratio);
+                if (sp->N_eff_max<N_eff_old)        // the increase was not successful => we "undo" it (2026-12-31: now test with _old version)
+                {   sp->Theiler = Theiler_old;
+                    sp->N_eff     = N_eff_old;      // may have been reduced during the re-run
+                    sp->N_eff_max = N_eff_max_old;
                     if (lib_verbosity>2)    
                         printf("[set_sampling_parameters_mask] tau Theiler reduction: (ratio %1.3f) now %d\n", ratio, sp->Theiler);
-                    sp->type=0;
-                    sp->N_real_max = set_sampling_parameters_mask(mask, npts, p, stride, lag, sp, func_name); // re-run with fixed Theiler
-                    sp->type=4;
                 }
             }
         }

@@ -1,5 +1,5 @@
 /************************************************************************/
-/* entropy_ann_threads_Renyi.h                                        */
+/* entropy_ann_threads_Renyi.h                                          */
 /*								                                        */
 /* 15/12/2021 	                                                        */
 /************************************************************************/
@@ -10,5 +10,5 @@
 /************************************************************************/
 /* Procedures :								                            */
 /************************************************************************/
-double compute_Renyi_nd_ann_threads(double *x, int npts, int n, int q, int k, int nb_cores);
+double compute_Renyi_nd_ann_threads(double *x, int npts, int n, double q, int k, int nb_cores);
 

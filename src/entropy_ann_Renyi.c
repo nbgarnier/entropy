@@ -163,7 +163,7 @@ int compute_Renyi_ann(double *x, int npts, int m, int p, int tau, double q, int 
         else if (method==2) // averaged increments
             incr_avg     (x+(tau*(p-1)+perm_real->data[j]), npts, m, p, tau, sp.Theiler, perm_pts->data, x_new, sp.N_eff);
             
-        if (USE_PTHREAD==1) 
+        if (USE_PTHREAD>0) 
             S_tmp = compute_Renyi_nd_ann_threads(x_new, sp.N_eff, m*p_new, q, k, get_cores_number(GET_CORES_SELECTED));
         else
             S_tmp = compute_Renyi_nd_ann        (x_new, sp.N_eff, m*p_new, q, k);
