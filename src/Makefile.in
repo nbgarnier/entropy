@@ -122,7 +122,7 @@ ANN_wrapper_second_level.o : $(BASE_DIR)/include/ANN/ANN.h $(BASE_DIR)/lib/libAN
 entropy_ann.o : entropy_ann.c entropy_ann_threads.c $(BASE_DIR)/include/entropy_ann.h $(BASE_DIR)/include/nns_count.h
 	$(CC) $(CPPFLAGS) $(CFLAGS) -c $<
 
-%.o : %.c $(BASE_DIR)/include/%.h
+%.o : %.c $(wildcard $(BASE_DIR)/include/%.h)
 	$(CC) $(CPPFLAGS) $(CFLAGS) -c $<
 
 

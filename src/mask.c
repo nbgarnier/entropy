@@ -366,7 +366,7 @@ int set_sampling_parameters_mask(char *mask, int npts, int p, int stride, int la
                     printf("[set_sampling_parameters_mask] tau Theiler increase: (ratio %1.3f) now %d\n", ratio, sp->Theiler);
                 
                 sp->type=0;         // re-run with fixed Theiler (this updates sp->N_eff_max, and returns N_real_max):
-                sp->N_eff_max = set_sampling_parameters_mask(mask, npts, p, stride, lag, sp, func_name); // re-run with fixed Theiler
+                sp->N_real_max = set_sampling_parameters_mask(mask, npts, p, stride, lag, sp, func_name); // re-run with fixed Theiler
                 sp->type=4;
                 if (sp->N_eff_max<N_eff_old)        // the increase was not successful => we "undo" it (2026-12-31: now test with _old version)
                 {   sp->Theiler = Theiler_old;
