@@ -71,7 +71,8 @@ double compute_Renyi_nd_ann(double *x, int nx, int n, double q, int k)
         h = log(h);
         h = h + log(gsl_sf_gamma((double)k)) - log(gsl_sf_gamma((double)(k+1.0-q)));
         h = h/((double)1.0-q);
-        h = h + log((double)(nx-1-nb_errors_local)) // replaced nx by nx-1-nb_errors (2017-11-29)
+        h = h + log((double)(nx-1))         // 2017-11-29: replaced nx by nx-1-nb_errors 
+                                            // 2026-12-31: removed -nb_errors from the first term
                     + n*log((double)2.0);           // XII.153
 
     }

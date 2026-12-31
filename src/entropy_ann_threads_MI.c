@@ -778,8 +778,8 @@ int compute_mutual_information_2xnd_ann_threads(double *x, int npts, int mx, int
     {   h1 = h1/(double)(npts-nb_errors_1); /* normalisation de l'esperance */
         h2 = h2/(double)(npts-nb_errors_2); /* normalisation de l'esperance */
 	
-        h1 += gsl_sf_psi_int (k) + gsl_sf_psi_int (npts-nb_errors_1);
-        h2 += gsl_sf_psi_int (k) + gsl_sf_psi_int (npts-nb_errors_2) - (double)1.0/(double)k;
+        h1 += gsl_sf_psi_int (k) + gsl_sf_psi_int (npts);                           // 2026-12-31: removed -nb_errors_1 from the first term
+        h2 += gsl_sf_psi_int (k) + gsl_sf_psi_int (npts) - (double)1.0/(double)k;   // 2026-12-31: removed -nb_errors_2 from the first term
 	
         *I1 = h1;
         *I2 = h2;

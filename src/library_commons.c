@@ -105,8 +105,9 @@ int is_equal(double x, double y)
 }
 
 int is_zero(double x)
-{   const double epsilon=1e-15; // arbitrary
-//    const double epsilon=2*DBL_MIN; // DBL_MIN is the min double value on the machine
+{   const double epsilon=0.0;           // 2026-12-31  no more arbitrary
+//    const double epsilon=1e-15;       // 2020-07, arbitrary
+//    const double epsilon=2*DBL_MIN;   // DBL_MIN is the min double value on the machine
     return(fabs(x) <= epsilon);
 }
 

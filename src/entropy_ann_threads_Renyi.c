@@ -142,8 +142,9 @@ double compute_Renyi_nd_ann_threads(double *x, int npts, int n, double q, int k,
         h = log(h);
         h = h + log(gsl_sf_gamma((double)k)) - log(gsl_sf_gamma((double)(k+1.0-q)));
         h = h/((double)1.0-q);
-        h = h + log((double)(npts-1-nb_errors_local)) // replaced nx by nx-1-nb_errors (2017-11-29)
-                + n*log((double)2.0);                 // XII.153
+        h = h + log((double)(npts-1))       // 2017-11-29: replaced nx by nx-1-nb_errors_local
+                                            // 2017-11-29: remove -nb_errors_local
+                + n*log((double)2.0);       // XII.153
     }
     
     free_ANN(nb_cores);

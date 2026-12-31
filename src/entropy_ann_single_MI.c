@@ -378,8 +378,8 @@ int compute_mutual_information_direct_ann(double *x, int nx, int m, int p, int k
     {   h1 = h1/(double)(nx-nb_errors_1); /* normalisation de l'esperance */
         h2 = h2/(double)(nx-nb_errors_2); /* normalisation de l'esperance */
 	
-        h1 += gsl_sf_psi_int (k) + gsl_sf_psi_int (nx-nb_errors_1);
-        h2 += gsl_sf_psi_int (k) + gsl_sf_psi_int (nx-nb_errors_2) - (double)1.0/(double)k;
+        h1 += gsl_sf_psi_int (k) + gsl_sf_psi_int (nx);                         // 2026-12-31: removed -nb_errors_1 from the first term
+        h2 += gsl_sf_psi_int (k) + gsl_sf_psi_int (nx) - (double)1.0/(double)k; // 2026-12-31: removed -nb_errors_2 from the first term
 	
         *I1 = h1;
         *I2 = h2;

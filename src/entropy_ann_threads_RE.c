@@ -150,8 +150,8 @@ double compute_cross_entropy_2xnd_ann_threads(double *x, int nx, double *y, int 
     {   h /= (double)(nx-nb_errors_local); /* normalisation de l'esperance */
      
         /* ci-après, normalisation : */
-        h *= (double)n;
-        h += gsl_sf_psi_int(ny-nb_errors_local) - gsl_sf_psi_int(k); 
+        h *= (double)n; 
+        h += gsl_sf_psi_int(ny) - gsl_sf_psi_int(k);    // 2025-02-12: removed -nb_errors_local from the first psi function
         h += (double)n*log((double)2.0);     /* notre epsilon est le rayon, et pas le diametre de la boule */
     }
     

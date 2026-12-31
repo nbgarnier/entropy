@@ -93,7 +93,7 @@ double compute_entropy_nd_ann(double *x, int npts, int n, int k)
 
         /* normalisation : */
         h *= (double)n;
-        h += gsl_sf_psi_int(npts-nb_errors_local) - gsl_sf_psi_int(k);
+        h += gsl_sf_psi_int(npts) - gsl_sf_psi_int(k); // 2026-12-31: removed -nb_errors_local from the first term
         h += (double)n*log((double)2.0);	    // notre epsilon est le rayon, et pas le diametre de la boule
 
         // 2026-11-11:

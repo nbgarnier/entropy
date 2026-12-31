@@ -210,7 +210,7 @@ int compute_relative_entropy_Gaussian(double *x, int nx, double *y, int ny, int 
     
     nb_errors=0; last_npts_eff=0;  // global variables
     for (j=0; j<N_real_tot; j++)    // loop over independant windows
-    {   if (sp_x.type>=3) { shuffle_samplings_pts_perm(perm_pts_x); shuffle_samplings_pts_perm(perm_pts_x); }
+    {   if (sp_x.type>=3) { shuffle_samplings_pts_perm(perm_pts_x); shuffle_samplings_pts_perm(perm_pts_y); }
     
         Theiler_embed(x+(tau*(px-1)+perm_real_x->data[j]), nx, mx, px, tau, sp_x.Theiler, perm_pts_x->data, x_new, sp_x.N_eff);
         Theiler_embed(y+(tau*(py-1)+perm_real_y->data[j]), ny, my, py, tau, sp_y.Theiler, perm_pts_y->data, y_new, sp_y.N_eff);        
@@ -222,8 +222,8 @@ int compute_relative_entropy_Gaussian(double *x, int nx, double *y, int ny, int 
         nb_errors += nb_errors_local;
         last_npts_eff += last_npts_eff_local; // each call to "compute_entropy_nd_ann" uses an effective nb of points
      }
-     avg /=N_realizations;
-     var /=N_realizations;  var -= avg*avg;
+     avg /=N_real_tot;
+     var /=N_real_tot;  var -= avg*avg;
      
      *H  = avg;
      last_std = sqrt(var);

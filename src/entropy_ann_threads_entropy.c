@@ -146,7 +146,7 @@ double compute_entropy_nd_ann_threads(double *x, int npts, int n, int k, int nb_
 	
         /* normalisation : */
         h = h*(double)n;
-        h = h + gsl_sf_psi_int(npts-nb_errors_local) - gsl_sf_psi_int(k);
+        h = h + gsl_sf_psi_int(npts) - gsl_sf_psi_int(k);   // 2026-12-31: removed -nb_errors_local from the first term
         h = h + (double)n*log((double)2.0);	/* notre epsilon est le rayon, et pas le diametre de la boule */
     }
 //    printf("nb errors local : %d, DBL_MIN = %g\n", nb_errors_local, DBL_MIN*1e13);
